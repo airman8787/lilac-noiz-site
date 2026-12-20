@@ -33,7 +33,7 @@
   .members{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px}
   .member{background:linear-gradient(180deg,#fffef9,#fdf6e9);border:1px solid var(--gold-soft);
     border-radius:70px 70px 16px 16px;padding:26px 14px 18px;box-shadow:0 4px 18px rgba(201,162,75,.10)}
-  .member::before{content:"✦";display:block;color:var(--gold);margin-bottom:6px}
+  .member img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:60px 60px 12px 12px;display:block;margin-bottom:12px}
   .member b{display:block;font-size:18px;font-family:Georgia,serif;color:#4a3b66}
   .member span{color:var(--sub);font-size:13px}
   .news{background:var(--panel);border:1px solid var(--gold-soft);border-radius:90px 90px 18px 18px;
@@ -60,11 +60,11 @@
 
   <h2>Members</h2>
   <div class="members">
-    <div class="member"><b>Rin</b><span>Vocal / Guitar</span></div>
-    <div class="member"><b>Yuna</b><span>Lead Guitar / Chorus</span></div>
-    <div class="member"><b>Mao</b><span>Bass / Chorus</span></div>
-    <div class="member"><b>Aoi</b><span>Drums</span></div>
-    <div class="member"><b>Risa</b><span>Sampler / Turntable</span></div>
+    <div class="member"><img src="member-rin.jpg" alt="Rin"><b>Rin</b><span>Vocal / Guitar</span></div>
+    <div class="member"><img src="member-yuna.jpg" alt="Yuna"><b>Yuna</b><span>Lead Guitar / Chorus</span></div>
+    <div class="member"><img src="member-mao.jpg" alt="Mao"><b>Mao</b><span>Bass / Chorus</span></div>
+    <div class="member"><img src="member-aoi.jpg" alt="Aoi"><b>Aoi</b><span>Drums</span></div>
+    <div class="member"><img src="member-risa.jpg" alt="Risa"><b>Risa</b><span>Sampler / Turntable</span></div>
   </div>
 
   <h2>Upcoming</h2>
