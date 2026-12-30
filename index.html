@@ -23,7 +23,13 @@ section{padding:120px 0 0}
 .sec-head h2{font-family:"Noto Serif JP",serif;font-weight:600;font-size:clamp(32px,4.5vw,48px);margin:0;line-height:1.3}
 .sec-head .en{color:var(--sub);font-size:12px;letter-spacing:.45em;text-transform:uppercase}
 .sec-lead{color:var(--sub);max-width:640px;margin:26px 0 56px}
-.work{margin:0}.work img{width:100%;display:block}
+.work{margin:0}.work img{width:100%;display:block;cursor:zoom-in}
+dialog.lightbox{border:0;padding:0;background:transparent;max-width:min(94vw,1400px);max-height:94vh}
+dialog.lightbox::backdrop{background:rgba(20,18,24,.88)}
+.lightbox figure{margin:0;text-align:center}.lightbox img{max-width:94vw;max-height:86vh;object-fit:contain;display:block;margin:auto}
+.lightbox figcaption{color:#F7F5F0;font-size:14px;padding:14px 8px 4px;letter-spacing:.04em}
+.lightbox button{position:fixed;top:18px;right:22px;border:0;background:transparent;color:#F7F5F0;font-size:34px;line-height:1;cursor:pointer;padding:8px}
+
 .work figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:16px 2px 0}
 .work .t{font-family:"Noto Serif JP",serif;font-size:19px;font-weight:600}
 .work .d{color:var(--sub);font-size:13px;text-align:right}
@@ -137,4 +143,19 @@ footer{padding:32px 22px}
 </section>
 </main>
 <footer><span>© LAILA</span><span>lilac-noiz.com</span></footer>
+<dialog class="lightbox" id="lightbox" aria-label="作品の拡大表示">
+<button type="button" id="lightbox-close" aria-label="閉じる">×</button>
+<figure><img id="lightbox-img" alt=""><figcaption id="lightbox-caption"></figcaption></figure>
+</dialog>
+<script>
+const box=document.getElementById('lightbox'),big=document.getElementById('lightbox-img'),cap=document.getElementById('lightbox-caption');
+document.querySelectorAll('.work img').forEach(img=>{
+ img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-label',img.alt+'を拡大表示');
+ const open=()=>{big.src=img.currentSrc||img.src;big.alt=img.alt;const t=img.closest('figure')?.querySelector('figcaption');cap.textContent=t?t.innerText.replace(/\n/g,'　'):img.alt;box.showModal();};
+ img.addEventListener('click',open);
+ img.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
+});
+document.getElementById('lightbox-close').addEventListener('click',()=>box.close());
+box.addEventListener('click',e=>{if(e.target===box)box.close();});
+</script>
 </body></html>
